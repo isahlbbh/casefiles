@@ -1,0 +1,25 @@
+:root {
+  --color-background: #0d0d0f;
+  --color-surface: #19191d;
+  --color-primary: #781f2d;
+  --color-accent: #b43a48;
+  --color-paper: #d4c5a9;
+  --color-text: #eae6df;
+
+  --font-primary: "Inter", sans-serif;
+  --font-heading: "Playfair Display", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  min-height: 100vh;
+}

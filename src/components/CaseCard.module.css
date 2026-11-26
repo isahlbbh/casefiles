@@ -1,0 +1,127 @@
+.card {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid #303034;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-accent);
+}
+
+.cover {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .cover img {
+  transform: scale(1.06);
+}
+
+.status {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 12px;
+  background: rgba(13, 13, 15, 0.9);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.content {
+  padding: 26px;
+}
+
+.location {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #999;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.content h2 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 600;
+  margin: 14px 0;
+}
+
+.content p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 52px;
+  margin-bottom: 24px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid #303034;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.easy {
+  color: #7ca88b;
+}
+
+.medium {
+  color: #c5a365;
+}
+
+.hard {
+  color: #e06b76;
+}
+
+.button,
+.locked {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.button {
+  background: var(--color-primary);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+  transition: background 0.3s ease;
+}
+
+.button:hover {
+  background: var(--color-accent);
+}
+
+.locked {
+  background: #222;
+  border: 1px solid #333;
+  color: #777;
+  cursor: not-allowed;
+}
