@@ -99,7 +99,7 @@ casefiles/
 - [x] GitHub repository
 - [x] Vercel deployment
 - [x] Investigation progress indicators
-- [ ] Detailed evidence inspection
+- [x] Detailed evidence inspection
 - [ ] Audio evidence playback
 - [ ] Complete investigation narrative
 - [ ] Interactive investigation board
