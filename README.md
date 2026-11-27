@@ -98,7 +98,7 @@ casefiles/
 - [x] Global state management
 - [x] GitHub repository
 - [x] Vercel deployment
-- [ ] Investigation progress indicators
+- [x] Investigation progress indicators
 - [ ] Detailed evidence inspection
 - [ ] Audio evidence playback
 - [ ] Complete investigation narrative
