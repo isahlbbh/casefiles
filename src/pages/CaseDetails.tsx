@@ -6,6 +6,7 @@ import { evidences } from "../data/evidences";
 import SuspectCard from "../components/SuspectCard";
 import EvidenceCard from "../components/EvidenceCard";
 import styles from "./CaseDetails.module.css";
+import InvestigationProgress from "../components/InvestigationProgress";
 
 export default function CaseDetails() {
   const { id } = useParams();
@@ -58,6 +59,10 @@ export default function CaseDetails() {
           <span>Case Status</span>
         </div>
       </div>
+      <InvestigationProgress
+        suspectIds={caseSuspects.map((suspect) => suspect.id)}
+        evidenceIds={caseEvidences.map((evidence) => evidence.id)}
+      />
 
       <section className={styles.section}>
         <div className={styles.sectionHeading}>
