@@ -1,5 +1,7 @@
 import type { Evidence } from "../types/evidence";
 import styles from "./EvidenceModal.module.css";
+import { createPortal } from "react-dom";
+import { useEffect } from "react";
 
 interface EvidenceModalProps {
   evidence: Evidence;
@@ -10,7 +12,20 @@ export default function EvidenceModal({
   evidence,
   onClose,
 }: EvidenceModalProps) {
-  return (
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
+  return createPortal(
     <div className={styles.overlay}>
       <div className={styles.modal}>
         <button className={styles.close} onClick={onClose}>
@@ -22,6 +37,7 @@ export default function EvidenceModal({
         <p>{evidence.description}</p>
         <p>{evidence.details}</p>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
