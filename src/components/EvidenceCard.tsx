@@ -2,12 +2,15 @@ import { Search, CheckCircle } from "lucide-react";
 import type { Evidence } from "../types/evidence";
 import { useInvestigationStore } from "../store/investigationStore";
 import styles from "./EvidenceCard.module.css";
+import { useState } from "react";
+import EvidenceModal from "./EvidenceModal";
 
 interface EvidenceCardProps {
   evidence: Evidence;
 }
 
 export default function EvidenceCard({ evidence }: EvidenceCardProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const isExamined = useInvestigationStore((state) =>
     state.examinedEvidences.includes(evidence.id),
   );
@@ -35,11 +38,15 @@ export default function EvidenceCard({ evidence }: EvidenceCardProps) {
 
         <button
           className={styles.button}
-          disabled={isExamined}
-          onClick={() => examineEvidence(evidence.id)}
+          onClick={() => {
+            if (!isExamined) {
+              examineEvidence(evidence.id);
+            }
+
+            setIsModalOpen(true);
+          }}
         >
           {isExamined ? <CheckCircle size={16} /> : <Search size={16} />}
-
           {isExamined ? "Examined" : "Examine Evidence"}
         </button>
 
@@ -50,6 +57,12 @@ export default function EvidenceCard({ evidence }: EvidenceCardProps) {
           </div>
         )}
       </div>
+      {isModalOpen && (
+        <EvidenceModal
+          evidence={evidence}
+          onClose={() => setIsModalOpen(false)}
+        />
+      )}
     </article>
   );
 }

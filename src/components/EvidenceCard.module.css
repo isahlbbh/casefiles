@@ -9,7 +9,6 @@
 
 .card:hover {
   border-color: var(--color-accent);
-  transform: translateY(-4px);
 }
 
 .preview {
