@@ -2,6 +2,8 @@ import { MessageSquare, CheckCircle, UserRound } from "lucide-react";
 import type { Suspect } from "../types/suspect";
 import { useInvestigationStore } from "../store/investigationStore";
 import styles from "./SuspectCard.module.css";
+import { dialogues } from "../data/dialogues";
+import { useState } from "react";
 
 interface SuspectCardProps {
   suspect: Suspect;
@@ -15,6 +17,16 @@ export default function SuspectCard({ suspect }: SuspectCardProps) {
   const interrogateSuspect = useInvestigationStore(
     (state) => state.interrogateSuspect,
   );
+
+  const suspectDialogues = dialogues.filter(
+    (dialogue) => dialogue.suspectId === suspect.id,
+  );
+
+  const initialDialogue = suspectDialogues[0];
+
+  const [currentDialogue, setCurrentDialogue] = useState(initialDialogue);
+
+  const [isInterrogationOpen, setIsInterrogationOpen] = useState(false);
 
   return (
     <article className={styles.card}>
@@ -44,7 +56,14 @@ export default function SuspectCard({ suspect }: SuspectCardProps) {
         <button
           className={styles.button}
           disabled={isInterrogated}
-          onClick={() => interrogateSuspect(suspect.id)}
+          onClick={() => {
+            if (initialDialogue) {
+              setCurrentDialogue(initialDialogue);
+              setIsInterrogationOpen(true);
+            } else {
+              interrogateSuspect(suspect.id);
+            }
+          }}
         >
           {isInterrogated ? (
             <CheckCircle size={16} />
@@ -54,6 +73,29 @@ export default function SuspectCard({ suspect }: SuspectCardProps) {
 
           {isInterrogated ? "Interrogated" : "Interrogate"}
         </button>
+
+        {isInterrogationOpen && currentDialogue && (
+          <div>
+            <p>{currentDialogue.text}</p>
+
+            {currentDialogue.choices.map((choice) => (
+              <button
+                key={choice.id}
+                onClick={() => {
+                  const nextDialogue = suspectDialogues.find(
+                    (dialogue) => dialogue.id === choice.nextNodeId,
+                  );
+
+                  if (nextDialogue) {
+                    setCurrentDialogue(nextDialogue);
+                  }
+                }}
+              >
+                {choice.text}
+              </button>
+            ))}
+          </div>
+        )}
 
         {isInterrogated && (
           <div className={styles.alibi}>
