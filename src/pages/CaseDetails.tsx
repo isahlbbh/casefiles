@@ -7,11 +7,15 @@ import SuspectCard from "../components/SuspectCard";
 import EvidenceCard from "../components/EvidenceCard";
 import styles from "./CaseDetails.module.css";
 import InvestigationProgress from "../components/InvestigationProgress";
+import { victims } from "../data/victims";
+import VictimProfile from "../components/VictimProfile";
 
 export default function CaseDetails() {
   const { id } = useParams();
 
   const selectedCase = cases.find((item) => item.id === id);
+
+  const caseVictim = victims.find((victim) => victim.caseId === id);
 
   const caseSuspects = suspects.filter((suspect) => suspect.caseId === id);
 
@@ -63,6 +67,7 @@ export default function CaseDetails() {
         suspectIds={caseSuspects.map((suspect) => suspect.id)}
         evidenceIds={caseEvidences.map((evidence) => evidence.id)}
       />
+      {caseVictim && <VictimProfile victim={caseVictim} />}
 
       <section className={styles.section}>
         <div className={styles.sectionHeading}>

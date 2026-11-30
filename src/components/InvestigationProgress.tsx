@@ -35,6 +35,7 @@ export default function InvestigationProgress({
   return (
     <section className={styles.container}>
       <h2>Investigation Progress</h2>
+
       <p>{progress}%</p>
       <p>
         {completed} of {total} objectives completed
