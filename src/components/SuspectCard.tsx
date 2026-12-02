@@ -4,6 +4,7 @@ import { useInvestigationStore } from "../store/investigationStore";
 import styles from "./SuspectCard.module.css";
 import { dialogues } from "../data/dialogues";
 import { useState } from "react";
+import InterrogationModal from "./InterrogationModal";
 
 interface SuspectCardProps {
   suspect: Suspect;
@@ -27,7 +28,19 @@ export default function SuspectCard({ suspect }: SuspectCardProps) {
   const [currentDialogue, setCurrentDialogue] = useState(initialDialogue);
 
   const [isInterrogationOpen, setIsInterrogationOpen] = useState(false);
+  const handleChoice = (nextNodeId: string) => {
+    const nextDialogue = suspectDialogues.find(
+      (dialogue) => dialogue.id === nextNodeId,
+    );
 
+    if (nextDialogue) {
+      setCurrentDialogue(nextDialogue);
+    }
+  };
+  const handleFinish = () => {
+    interrogateSuspect(suspect.id);
+    setIsInterrogationOpen(false);
+  };
   return (
     <article className={styles.card}>
       <div className={styles.portrait}>
@@ -73,30 +86,15 @@ export default function SuspectCard({ suspect }: SuspectCardProps) {
 
           {isInterrogated ? "Interrogated" : "Interrogate"}
         </button>
-
         {isInterrogationOpen && currentDialogue && (
-          <div>
-            <p>{currentDialogue.text}</p>
-
-            {currentDialogue.choices.map((choice) => (
-              <button
-                key={choice.id}
-                onClick={() => {
-                  const nextDialogue = suspectDialogues.find(
-                    (dialogue) => dialogue.id === choice.nextNodeId,
-                  );
-
-                  if (nextDialogue) {
-                    setCurrentDialogue(nextDialogue);
-                  }
-                }}
-              >
-                {choice.text}
-              </button>
-            ))}
-          </div>
+          <InterrogationModal
+            suspect={suspect}
+            dialogue={currentDialogue}
+            onChoice={handleChoice}
+            onClose={() => setIsInterrogationOpen(false)}
+            onFinish={handleFinish}
+          />
         )}
-
         {isInterrogated && (
           <div className={styles.alibi}>
             <h4>RECORDED STATEMENT</h4>

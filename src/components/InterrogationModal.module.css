@@ -1,0 +1,152 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: 1px solid #333;
+  border-top: 3px solid var(--color-accent);
+  padding: 32px;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+  animation: modalEnter 0.3s ease;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #333;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.header span {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.header h2 {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  margin-top: 10px;
+}
+
+.header button {
+  background: transparent;
+  border: 1px solid #333;
+  color: var(--color-text);
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.header button:hover {
+  background: var(--color-primary);
+  border-color: var(--color-accent);
+}
+
+.dialogue {
+  background: var(--color-background);
+  border-left: 3px solid var(--color-primary);
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.dialogue span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+}
+
+.dialogue p {
+  font-size: 16px;
+  line-height: 1.9;
+  margin-top: 16px;
+  color: var(--color-text);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choices button {
+  background: transparent;
+  border: 1px solid #38383e;
+  color: var(--color-text);
+  padding: 18px 20px;
+  text-align: left;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.choices button:hover {
+  background: rgba(120, 31, 45, 0.15);
+  border-color: var(--color-accent);
+  transform: translateX(4px);
+}
+
+.modal button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .modal {
+    padding: 20px;
+  }
+
+  .header h2 {
+    font-size: 28px;
+  }
+
+  .dialogue {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal {
+    animation: none;
+  }
+
+  .modal button {
+    transition: none;
+  }
+
+  .choices button:hover {
+    transform: none;
+  }
+}
