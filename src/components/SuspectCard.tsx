@@ -5,6 +5,7 @@ import styles from "./SuspectCard.module.css";
 import { dialogues } from "../data/dialogues";
 import { useState } from "react";
 import InterrogationModal from "./InterrogationModal";
+import type { DialogueChoice } from "../types/dialogue";
 
 interface SuspectCardProps {
   suspect: Suspect;
@@ -18,6 +19,7 @@ export default function SuspectCard({ suspect }: SuspectCardProps) {
   const interrogateSuspect = useInvestigationStore(
     (state) => state.interrogateSuspect,
   );
+  const updateTrust = useInvestigationStore((state) => state.updateTrust);
 
   const suspectDialogues = dialogues.filter(
     (dialogue) => dialogue.suspectId === suspect.id,
@@ -26,19 +28,27 @@ export default function SuspectCard({ suspect }: SuspectCardProps) {
   const initialDialogue = suspectDialogues[0];
 
   const [currentDialogue, setCurrentDialogue] = useState(initialDialogue);
+  const [pendingTrust, setPendingTrust] = useState(0);
 
   const [isInterrogationOpen, setIsInterrogationOpen] = useState(false);
-  const handleChoice = (nextNodeId: string) => {
+  const handleChoice = (choice: DialogueChoice) => {
     const nextDialogue = suspectDialogues.find(
-      (dialogue) => dialogue.id === nextNodeId,
+      (dialogue) => dialogue.id === choice.nextNodeId,
     );
 
     if (nextDialogue) {
+      setPendingTrust((previous) => previous + (choice.trustChange ?? 0));
       setCurrentDialogue(nextDialogue);
     }
   };
   const handleFinish = () => {
+    updateTrust(suspect.id, pendingTrust);
     interrogateSuspect(suspect.id);
+    setPendingTrust(0);
+    setIsInterrogationOpen(false);
+  };
+  const handleClose = () => {
+    setPendingTrust(0);
     setIsInterrogationOpen(false);
   };
   return (
@@ -91,7 +101,7 @@ export default function SuspectCard({ suspect }: SuspectCardProps) {
             suspect={suspect}
             dialogue={currentDialogue}
             onChoice={handleChoice}
-            onClose={() => setIsInterrogationOpen(false)}
+            onClose={handleClose}
             onFinish={handleFinish}
           />
         )}

@@ -10,11 +10,13 @@ export const dialogues: DialogueNode[] = [
         id: "eleanor-choice-01",
         text: "Did she tell you why she was staying longer?",
         nextNodeId: "eleanor-02",
+        trustChange: 5,
       },
       {
         id:	"eleanor-choice-02",
         text: "You don't usually let guests stay for free, do you?",
         nextNodeId:	"eleanor-03",
+        trustChange: -5,
       },
       
     ],

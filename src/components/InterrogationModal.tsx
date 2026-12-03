@@ -1,4 +1,4 @@
-import type { DialogueNode } from "../types/dialogue";
+import type { DialogueNode, DialogueChoice } from "../types/dialogue";
 import type { Suspect } from "../types/suspect";
 import styles from "./InterrogationModal.module.css";
 import { createPortal } from "react-dom";
@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 interface InterrogationModalProps {
   suspect: Suspect;
   dialogue: DialogueNode;
-  onChoice: (nextNodeId: string) => void;
+  onChoice: (choice: DialogueChoice) => void;
   onClose: () => void;
   onFinish: () => void;
 }
@@ -37,7 +37,7 @@ export default function InterrogationModal({
 
         <div className={styles.choices}>
           {dialogue.choices.map((choice) => (
-            <button key={choice.id} onClick={() => onChoice(choice.nextNodeId)}>
+            <button key={choice.id} onClick={() => onChoice(choice)}>
               {choice.text}
             </button>
           ))}

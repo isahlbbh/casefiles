@@ -9,4 +9,5 @@ export interface DialogueChoice{
     id: string;
     text: string;
     nextNodeId: string;
+    trustChange?: number;
 }
